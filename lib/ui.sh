@@ -129,7 +129,8 @@ olgene_load_env() {
     export NEXT_PUBLIC_SERVER_BASE_URL="${APIGENE_BASE_URL}"
   fi
   if [[ -z "${ALLOWED_ORIGINS:-}" ]]; then
-    export ALLOWED_ORIGINS="${NEXT_PUBLIC_SERVER_BASE_URL}"
+    ALLOWED_ORIGINS="$(olgene_default_allowed_origins "${NEXT_PUBLIC_SERVER_BASE_URL}")"
+    export ALLOWED_ORIGINS
   fi
   if declare -F olgene_configure_compose_files >/dev/null 2>&1; then
     olgene_configure_compose_files

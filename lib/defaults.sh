@@ -65,6 +65,20 @@ olgene_public_base_url() {
   echo "http://localhost:${port}"
 }
 
+# Default CORS origins for a public URL. localhost and 127.0.0.1 are different
+# browser origins: a page opened on one calls the API on the other, and the
+# preflight fails unless both are allowed. For a loopback URL, add the twin.
+olgene_default_allowed_origins() {
+  local url="${1%/}" re='^(https?)://(localhost|127\.0\.0\.1)(:[0-9]+)?$' twin
+  if [[ "$url" =~ $re ]]; then
+    twin=localhost
+    [[ "${BASH_REMATCH[2]}" == localhost ]] && twin=127.0.0.1
+    echo "${url},${BASH_REMATCH[1]}://${twin}${BASH_REMATCH[3]}"
+  else
+    echo "$url"
+  fi
+}
+
 # Read the first uncommented KEY=value from .env (ignores parent-shell exports).
 olgene_env_file_value() {
   local file="$1" key="$2"
