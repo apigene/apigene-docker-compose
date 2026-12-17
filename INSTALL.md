@@ -125,4 +125,4 @@ Set `APIGENE_IMAGE_TAG` in `.env` to the new version before starting, so Compose
 | Archive not found | Run `./olgene setup` from the unpacked `ol-gene-__OL_GENE_VERSION__` directory |
 | Mongo exits 132 | The CPU does not expose AVX. Set the hypervisor CPU to host passthrough and reboot |
 | Port 8080 is taken | Set `APIGENE_PORT` in `.env` and run `./olgene start` |
-| UI loads and the API fails | The browser URL must match `NEXT_PUBLIC_SERVER_BASE_URL`, or `http://localhost:8080` when that variable is unset |
+| UI loads and the API fails | The browser URL must match `NEXT_PUBLIC_SERVER_BASE_URL`, or `http://localhost:8080` when that variable is unset (`localhost` and `127.0.0.1` both work for a local URL). For any other address, add it to `ALLOWED_ORIGINS` |
