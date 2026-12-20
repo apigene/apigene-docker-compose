@@ -23,7 +23,7 @@ This downloads the stack into the current directory (no Git required), creates `
 
 ### Release bundle
 
-An on-prem release is `ol-gene-docker-compose-<version>-linux-amd64.tar.gz` plus a `.sha256` file. Verify the checksum, unpack, and run `./olgene setup`. That loads `olgene-images.tar.gz` from the unpacked directory and starts without contacting a registry. The customer steps are in `INSTALL.md` inside the archive, next to `sbom/*.cdx.json` (one CycloneDX document per image). `./olgene package <tag>` builds that tarball from a machine that can pull. Syft must be on `PATH`, and `OL_LICENSE_PUBLIC_KEY` must hold the OpenLegacy license public key, which the bundle `.env` gets as `LICENSE_PUBLIC_KEY`.
+An on-prem release is `ol-gene-docker-compose-<version>-linux-amd64.tar.gz` plus a `.sha256` file and `ol-gene-docker-compose-<version>-INSTALL.md`. Verify the checksum, unpack, and run `./olgene setup`. That loads `olgene-images.tar.gz` from the unpacked directory and starts without contacting a registry. The customer steps are in `INSTALL.md` inside the archive, next to `sbom/*.cdx.json` (one CycloneDX document per image). `./olgene package <tag>` builds that tarball from a machine that can pull. Syft must be on `PATH`, and `OL_LICENSE_PUBLIC_KEY` must hold the OpenLegacy license public key, which the bundle `.env` gets as `LICENSE_PUBLIC_KEY`.
 
 When it finishes, open **http://localhost:8080** (or your `APIGENE_PORT`).
 
