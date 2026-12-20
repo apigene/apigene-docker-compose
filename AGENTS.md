@@ -76,7 +76,7 @@ chmod +x olgene
 ./tests/integration.sh
 ```
 
-`./olgene setup` loads `olgene-images.tar.gz` from the current directory and starts. A git clone has no archive, so local dev uses `--pull`. `./olgene package <tag>` writes `ol-gene-<tag>-linux-amd64.tar.gz` and a `.sha256` file. It needs `OL_LICENSE_PUBLIC_KEY` (the OpenLegacy license public key) and writes it into the bundle `.env` as `LICENSE_PUBLIC_KEY`. The archive includes `sbom/*.cdx.json`, one CycloneDX document per image, written by Syft. `./scripts/test-onprem-bundle.sh <tag>` checks those files, installs the tarball, and runs `./olgene test` before it is uploaded. The customer steps are in `INSTALL.md`.
+`./olgene setup` loads `olgene-images.tar.gz` from the current directory and starts. A git clone has no archive, so local dev uses `--pull`. `./olgene package <tag>` writes `ol-gene-docker-compose-<tag>-linux-amd64.tar.gz` and a `.sha256` file. It needs `OL_LICENSE_PUBLIC_KEY` (the OpenLegacy license public key) and writes it into the bundle `.env` as `LICENSE_PUBLIC_KEY`. The archive includes `sbom/*.cdx.json`, one CycloneDX document per image, written by Syft. `./scripts/test-onprem-bundle.sh <tag>` checks those files, installs the tarball, and runs `./olgene test` before it is uploaded. The customer steps are in `INSTALL.md`.
 
 | Command | Purpose |
 |---------|---------|

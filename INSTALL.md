@@ -15,13 +15,13 @@ Install OL Gene on one host from this bundle. The command is `./olgene`.
 The checksum file is next to the archive. Verify it, then unpack and start.
 
 ```bash
-sha256sum -c ol-gene-__OL_GENE_VERSION__-linux-amd64.tar.gz.sha256
-tar xzf ol-gene-__OL_GENE_VERSION__-linux-amd64.tar.gz
+sha256sum -c ol-gene-docker-compose-__OL_GENE_VERSION__-linux-amd64.tar.gz.sha256
+tar xzf ol-gene-docker-compose-__OL_GENE_VERSION__-linux-amd64.tar.gz
 cd ol-gene-__OL_GENE_VERSION__
 ./olgene setup
 ```
 
-On macOS the check is `shasum -a 256 -c ol-gene-__OL_GENE_VERSION__-linux-amd64.tar.gz.sha256`.
+On macOS the check is `shasum -a 256 -c ol-gene-docker-compose-__OL_GENE_VERSION__-linux-amd64.tar.gz.sha256`.
 
 `./olgene setup` loads `olgene-images.tar.gz`, generates an auth secret for this host, and starts the stack. It does not contact a registry.
 

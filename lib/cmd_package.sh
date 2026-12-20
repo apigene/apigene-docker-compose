@@ -18,7 +18,7 @@ cmd_package_usage() {
 Usage: ./olgene package <tag>
 
   Build the on-prem bundle for a release tag (for example 5.5.1).
-  Writes ol-gene-<tag>-linux-amd64.tar.gz and a .sha256 file in this directory.
+  Writes ol-gene-docker-compose-<tag>-linux-amd64.tar.gz and a .sha256 file in this directory.
 
 The tag is the image tag on public.ecr.aws/apigene. latest is rejected.
 This command pulls linux/amd64 images, writes a CycloneDX SBOM per image
@@ -160,7 +160,7 @@ cmd_package() {
   fi
 
   local name="ol-gene-${tag}"
-  local out="${APIGENE_ROOT}/${name}-linux-amd64.tar.gz"
+  local out="${APIGENE_ROOT}/ol-gene-docker-compose-${tag}-linux-amd64.tar.gz"
   local checksum="${out}.sha256"
   APIGENE_PACKAGE_STAGE="$(mktemp -d)"
   APIGENE_PACKAGE_PARTIAL="${out}.partial"

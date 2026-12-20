@@ -4,7 +4,7 @@
 #   OL_GENE_RELEASES_BUCKET=... OL_GENE_RELEASES_URL_BASE=https://downloads.example.com \
 #     ./scripts/publish-onprem-bundle.sh 5.5.1
 #
-# Reads ol-gene-<tag>-linux-amd64.tar.gz and the matching .sha256 from the
+# Reads ol-gene-docker-compose-<tag>-linux-amd64.tar.gz and the matching .sha256 from the
 # current directory. Prints the HTTPS URL. When GITHUB_OUTPUT is set, also
 # writes bundle_url for the calling workflow step.
 
@@ -31,7 +31,7 @@ if [[ -z "$url_base" ]]; then
   exit 1
 fi
 
-archive="ol-gene-${tag}-linux-amd64.tar.gz"
+archive="ol-gene-docker-compose-${tag}-linux-amd64.tar.gz"
 checksum="${archive}.sha256"
 if [[ ! -f "$archive" || ! -f "$checksum" ]]; then
   echo "Missing ${archive} or ${checksum} in $(pwd)" >&2

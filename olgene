@@ -37,7 +37,7 @@ Commands:
   images save        Pull the stack images and write olgene-images.tar.gz
   images load        Load olgene-images.tar.gz into Docker or Podman
   images push        Push loaded images to a private registry
-  package <tag>      Build ol-gene-<tag>-linux-amd64.tar.gz for a release
+  package <tag>      Build ol-gene-docker-compose-<tag>-linux-amd64.tar.gz for a release
 
 Examples:
   ./olgene setup

@@ -4,7 +4,7 @@
 #
 #   ./scripts/test-onprem-bundle.sh 5.5.1
 #
-# Reads ol-gene-<tag>-linux-amd64.tar.gz and the matching .sha256 from the
+# Reads ol-gene-docker-compose-<tag>-linux-amd64.tar.gz and the matching .sha256 from the
 # current directory.
 
 set -euo pipefail
@@ -19,7 +19,7 @@ if [[ ! "$tag" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
   exit 1
 fi
 
-archive="ol-gene-${tag}-linux-amd64.tar.gz"
+archive="ol-gene-docker-compose-${tag}-linux-amd64.tar.gz"
 checksum="${archive}.sha256"
 if [[ ! -f "$archive" || ! -f "$checksum" ]]; then
   echo "Missing ${archive} or ${checksum} in $(pwd)" >&2

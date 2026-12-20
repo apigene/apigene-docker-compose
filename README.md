@@ -23,7 +23,7 @@ This downloads the stack into the current directory (no Git required), creates `
 
 ### Release bundle
 
-An on-prem release is `ol-gene-<version>-linux-amd64.tar.gz` plus a `.sha256` file. Verify the checksum, unpack, and run `./olgene setup`. That loads `olgene-images.tar.gz` from the unpacked directory and starts without contacting a registry. The customer steps are in `INSTALL.md` inside the archive, next to `sbom/*.cdx.json` (one CycloneDX document per image). `./olgene package <tag>` builds that tarball from a machine that can pull. Syft must be on `PATH`, and `OL_LICENSE_PUBLIC_KEY` must hold the OpenLegacy license public key, which the bundle `.env` gets as `LICENSE_PUBLIC_KEY`.
+An on-prem release is `ol-gene-docker-compose-<version>-linux-amd64.tar.gz` plus a `.sha256` file. Verify the checksum, unpack, and run `./olgene setup`. That loads `olgene-images.tar.gz` from the unpacked directory and starts without contacting a registry. The customer steps are in `INSTALL.md` inside the archive, next to `sbom/*.cdx.json` (one CycloneDX document per image). `./olgene package <tag>` builds that tarball from a machine that can pull. Syft must be on `PATH`, and `OL_LICENSE_PUBLIC_KEY` must hold the OpenLegacy license public key, which the bundle `.env` gets as `LICENSE_PUBLIC_KEY`.
 
 When it finishes, open **http://localhost:8080** (or your `APIGENE_PORT`).
 
@@ -289,7 +289,7 @@ To point Compose at a specific socket, set `DOCKER_HOST` (for example `unix:///r
 
 ## Air-gapped install
 
-The release bundle is the air-gapped install. Verify `ol-gene-<version>-linux-amd64.tar.gz.sha256`, unpack, and run `./olgene setup`.
+The release bundle is the air-gapped install. Verify `ol-gene-docker-compose-<version>-linux-amd64.tar.gz.sha256`, unpack, and run `./olgene setup`.
 
 `./olgene package <tag>` builds that bundle on a machine that can reach the registries. The image archive inside it is a gzip-compressed Docker archive, so a file saved by Docker loads into Podman, and a file saved by Podman loads into Docker.
 
@@ -326,7 +326,7 @@ Images are published under their short names, such as `registry.example.com/apig
 ./olgene start --pull       # Pull images, then start (skips local name:tag images)
 ./olgene images save        # Pull stack images into olgene-images.tar.gz
 ./olgene images load        # Load olgene-images.tar.gz into Docker or Podman
-./olgene package <tag>      # Build ol-gene-<tag>-linux-amd64.tar.gz, its .sha256, and sbom/*.cdx.json
+./olgene package <tag>      # Build ol-gene-docker-compose-<tag>-linux-amd64.tar.gz, its .sha256, and sbom/*.cdx.json
 ./scripts/test-onprem-bundle.sh <tag>  # Install that tarball and run ./olgene test
 ./olgene test               # Run health checks on the full stack
 ./olgene logs               # Tail colored logs
