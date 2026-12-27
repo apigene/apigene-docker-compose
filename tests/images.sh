@@ -61,6 +61,7 @@ list="$(olgene_stack_image_list)"
 check "image list has the workflow runtime" grep -qE "(^|/)apigene-workflow-runtime:${TAG}\$" <<< "$list"
 check "image list has seven images" test "$(wc -l <<< "$list" | tr -d ' ')" = 7
 check "image list has no BusyBox" bash -c "! grep -q busybox <<< \"\$1\"" _ "$list"
+check "image list has Valkey" grep -q 'valkey:9.2.2-alpine' <<< "$list"
 
 reset
 cmd_images_push registry.example.com/gene/ >/dev/null 2>&1
@@ -68,7 +69,7 @@ status=$?
 check "push succeeds" test "$status" = 0
 for short in "apigene-backend:${TAG}" "apigene-copilot:${TAG}" "apigene-mcp-gw:${TAG}" \
   "apigene-nginx:${TAG}" "apigene-workflow-runtime:${TAG}" \
-  mongodb-community-server:7.0.50-ubi9-slim redis:8.12.2-alpine; do
+  mongodb-community-server:7.0.50-ubi9-slim valkey:9.2.2-alpine; do
   check "pushes ${short}" called "push registry.example.com/gene/${short}"
 done
 check "tags from the source image" called \
@@ -88,7 +89,7 @@ reset
 FAILING_PUSH="registry.example.com/gene/mongodb-community-server:7.0.50-ubi9-slim"
 cmd_images_push registry.example.com/gene >/dev/null 2>&1
 check "failed push fails" test "$?" != 0
-check "failed push stops" not_called "push registry.example.com/gene/redis"
+check "failed push stops" not_called "push registry.example.com/gene/valkey"
 
 echo "Passed: ${PASS}, Failed: ${FAIL}"
 [[ "$FAIL" -eq 0 ]]

@@ -299,7 +299,7 @@ The release bundle is the air-gapped install. Verify `ol-gene-docker-compose-<ve
 
 `./olgene package <tag>` builds that bundle on a machine that can reach the registries. The image archive inside it is a gzip-compressed Docker archive, so a file saved by Docker loads into Podman, and a file saved by Podman loads into Docker.
 
-To save only the image archive, pin the tags in `.env` and run `./olgene images save`. It pulls `linux/amd64` unless `APIGENE_IMAGE_PLATFORM` is set, including MongoDB (`mongodb-community-server:7.0.50-ubi9-slim`) and Redis (`redis:8.12.2-alpine`).
+To save only the image archive, pin the tags in `.env` and run `./olgene images save`. It pulls `linux/amd64` unless `APIGENE_IMAGE_PLATFORM` is set, including MongoDB (`mongodb-community-server:7.0.50-ubi9-slim`) and Valkey (`valkey:9.2.2-alpine`).
 
 ```bash
 ./olgene images save

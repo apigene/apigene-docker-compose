@@ -25,7 +25,7 @@ EOF
 }
 
 # One resolved ref per line: four Apigene images, the workflow runtime image
-# (base of exported workflow services), MongoDB, and Redis.
+# (base of exported workflow services), MongoDB, and Valkey.
 olgene_stack_image_list() {
   local image seen=""
   local mongo redis
@@ -46,8 +46,8 @@ olgene_stack_image_list() {
   done
 }
 
-# redis:8.12.2-alpine has no registry slash, but it is a published
-# library image and must be pulled for the target platform.
+# mongo:tag and redis:tag have no registry slash, but they are published
+# library images and must be pulled for the target platform.
 olgene_image_is_hub_library() {
   local name="${1%%:*}"
   [[ "$name" == "mongo" || "$name" == "redis" ]]

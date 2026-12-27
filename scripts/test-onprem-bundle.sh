@@ -108,7 +108,7 @@ sbom_files=(
   apigene-nginx.cdx.json
   apigene-workflow-runtime.cdx.json
   mongodb-community-server.cdx.json
-  redis.cdx.json
+  valkey.cdx.json
 )
 for sbom_name in "${sbom_files[@]}"; do
   sbom_path="${install_dir}/sbom/${sbom_name}"
