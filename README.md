@@ -47,6 +47,12 @@ chmod +x olgene
 
 `./olgene setup --pull` creates `.env` from `.env.example`, generates `AUTH_APIGENE_SECRET_KEY` if needed, pulls images, and starts services. `./olgene setup` without `--pull` loads `olgene-images.tar.gz` instead.
 
+MongoDB runs as uid 1000. A `mongo_data` volume created by the earlier `docker.io/library/mongo` image is owned by uid 999. Chown it once before start:
+
+```bash
+docker run --rm -v apigene_mongo_data:/data/db alpine chown -R 1000:1000 /data/db
+```
+
 Open **http://localhost:8080** by default, or whatever port you set in `APIGENE_PORT`.
 
 ### After install
@@ -293,7 +299,7 @@ The release bundle is the air-gapped install. Verify `ol-gene-docker-compose-<ve
 
 `./olgene package <tag>` builds that bundle on a machine that can reach the registries. The image archive inside it is a gzip-compressed Docker archive, so a file saved by Docker loads into Podman, and a file saved by Podman loads into Docker.
 
-To save only the image archive, pin the tags in `.env` and run `./olgene images save`. It pulls `linux/amd64` unless `APIGENE_IMAGE_PLATFORM` is set, including MongoDB (`mongo:7`) and Redis (`redis:8.12.2-alpine`).
+To save only the image archive, pin the tags in `.env` and run `./olgene images save`. It pulls `linux/amd64` unless `APIGENE_IMAGE_PLATFORM` is set, including MongoDB (`mongodb-community-server:7.0.50-ubi9-slim`) and Redis (`redis:8.12.2-alpine`).
 
 ```bash
 ./olgene images save
@@ -315,7 +321,7 @@ docker login registry.example.com
 ./olgene images push registry.example.com/apigene
 ```
 
-Images are published under their short names, such as `registry.example.com/apigene/mongo:7`. The archive also holds the chart's init image. Then set `images.mirror=registry.example.com/apigene` and the same `imageTag` in the chart.
+Images are published under their short names, such as `registry.example.com/apigene/mongodb-community-server:7.0.50-ubi9-slim`. The archive also holds the chart's init image. Then set `images.mirror=registry.example.com/apigene` and the same `imageTag` in the chart.
 
 ## CLI reference
 

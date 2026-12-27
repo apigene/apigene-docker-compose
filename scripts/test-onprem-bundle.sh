@@ -107,7 +107,7 @@ sbom_files=(
   apigene-mcp-gw.cdx.json
   apigene-nginx.cdx.json
   apigene-workflow-runtime.cdx.json
-  mongo.cdx.json
+  mongodb-community-server.cdx.json
   redis.cdx.json
 )
 for sbom_name in "${sbom_files[@]}"; do

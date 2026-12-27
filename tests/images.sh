@@ -67,24 +67,25 @@ cmd_images_push registry.example.com/gene/ >/dev/null 2>&1
 status=$?
 check "push succeeds" test "$status" = 0
 for short in "apigene-backend:${TAG}" "apigene-copilot:${TAG}" "apigene-mcp-gw:${TAG}" \
-  "apigene-nginx:${TAG}" "apigene-workflow-runtime:${TAG}" mongo:7 redis:8.12.2-alpine busybox:1.36; do
+  "apigene-nginx:${TAG}" "apigene-workflow-runtime:${TAG}" \
+  mongodb-community-server:7.0.50-ubi9-slim redis:8.12.2-alpine busybox:1.36; do
   check "pushes ${short}" called "push registry.example.com/gene/${short}"
 done
 check "tags from the source image" called \
-  "tag docker.io/library/mongo:7 registry.example.com/gene/mongo:7"
+  "tag docker.io/mongodb/mongodb-community-server:7.0.50-ubi9-slim registry.example.com/gene/mongodb-community-server:7.0.50-ubi9-slim"
 
 reset
 cmd_images_push >/dev/null 2>&1
 check "push without a registry fails" test "$?" != 0
 
 reset
-MISSING_IMAGE="docker.io/library/mongo:7"
+MISSING_IMAGE="docker.io/mongodb/mongodb-community-server:7.0.50-ubi9-slim"
 cmd_images_push registry.example.com/gene >/dev/null 2>&1
 check "missing image fails" test "$?" != 0
 check "missing image pushes nothing" not_called "push"
 
 reset
-FAILING_PUSH="registry.example.com/gene/mongo:7"
+FAILING_PUSH="registry.example.com/gene/mongodb-community-server:7.0.50-ubi9-slim"
 cmd_images_push registry.example.com/gene >/dev/null 2>&1
 check "failed push fails" test "$?" != 0
 check "failed push stops" not_called "push registry.example.com/gene/redis"

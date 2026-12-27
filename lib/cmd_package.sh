@@ -65,7 +65,7 @@ olgene_package_sha256() {
 }
 
 # sbom/apigene-backend.cdx.json from public.ecr.aws/apigene/apigene-backend:5.5.1.
-# sbom/mongo.cdx.json from docker.io/library/mongo:7.
+# sbom/mongodb-community-server.cdx.json from docker.io/mongodb/mongodb-community-server:7.0.50-ubi9-slim.
 olgene_package_sbom_basename() {
   local image="$1" base
   base="${image##*/}"

@@ -49,10 +49,14 @@ x-apigene-local-env: &local-env
 
 services:
   mongo:
-    image: docker.io/library/mongo:7
+    image: docker.io/mongodb/mongodb-community-server:7.0.50-ubi9-slim
     pull_policy: never
     restart: unless-stopped
-    command: ["mongod", "--config", "/etc/mongod.conf"]
+    # The image user is mongod (uid 1000). A volume created by docker.io/library/mongo
+    # is owned by uid 999 and must be chowned once before this image can start.
+    user: "1000:1000"
+    entrypoint: ["mongod"]
+    command: ["--config", "/etc/mongod.conf"]
     ports:
       - "${MONGO_HOST_PORT:-27017}:27017"
     volumes:

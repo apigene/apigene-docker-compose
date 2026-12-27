@@ -50,8 +50,8 @@ olgene_stack_image_list() {
   done
 }
 
-# mongo:7 and redis:8.12.2-alpine have no registry slash, but they are published
-# library images and must be pulled for the target platform.
+# redis:8.12.2-alpine has no registry slash, but it is a published
+# library image and must be pulled for the target platform.
 olgene_image_is_hub_library() {
   local name="${1%%:*}"
   [[ "$name" == "mongo" || "$name" == "redis" ]]
@@ -283,8 +283,8 @@ cmd_images_load() {
   olgene_info "Start without pulling: ${C_BOLD}./olgene start${C_RESET}"
 }
 
-# Publish under short names, as <registry>/mongo:7. The Helm chart's images.mirror
-# value expects that layout.
+# Publish under short names, as <registry>/mongodb-community-server:7.0.50-ubi9-slim.
+# The Helm chart's images.mirror value expects that layout.
 cmd_images_push() {
   local registry="" image target
   local -a images=()
