@@ -58,9 +58,9 @@ TAG="$(olgene_stack_image_list | head -1)"
 TAG="${TAG##*:}"
 
 list="$(olgene_stack_image_list)"
-check "image list has the init image" grep -q '^docker.io/library/busybox:' <<< "$list"
 check "image list has the workflow runtime" grep -qE "(^|/)apigene-workflow-runtime:${TAG}\$" <<< "$list"
-check "image list has eight images" test "$(wc -l <<< "$list" | tr -d ' ')" = 8
+check "image list has seven images" test "$(wc -l <<< "$list" | tr -d ' ')" = 7
+check "image list has no BusyBox" bash -c "! grep -q busybox <<< \"\$1\"" _ "$list"
 
 reset
 cmd_images_push registry.example.com/gene/ >/dev/null 2>&1
@@ -68,7 +68,7 @@ status=$?
 check "push succeeds" test "$status" = 0
 for short in "apigene-backend:${TAG}" "apigene-copilot:${TAG}" "apigene-mcp-gw:${TAG}" \
   "apigene-nginx:${TAG}" "apigene-workflow-runtime:${TAG}" \
-  mongodb-community-server:7.0.50-ubi9-slim redis:8.12.2-alpine busybox:1.36; do
+  mongodb-community-server:7.0.50-ubi9-slim redis:8.12.2-alpine; do
   check "pushes ${short}" called "push registry.example.com/gene/${short}"
 done
 check "tags from the source image" called \

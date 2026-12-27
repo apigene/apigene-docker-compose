@@ -321,7 +321,7 @@ docker login registry.example.com
 ./olgene images push registry.example.com/apigene
 ```
 
-Images are published under their short names, such as `registry.example.com/apigene/mongodb-community-server:7.0.50-ubi9-slim`. The archive also holds the chart's init image. Then set `images.mirror=registry.example.com/apigene` and the same `imageTag` in the chart.
+Images are published under their short names, such as `registry.example.com/apigene/mongodb-community-server:7.0.50-ubi9-slim`. Then set `images.mirror=registry.example.com/apigene` and the same `imageTag` in the chart.
 
 ## CLI reference
 

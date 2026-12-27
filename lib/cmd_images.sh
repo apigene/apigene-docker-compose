@@ -4,8 +4,6 @@
 # Used to carry an on-prem install onto a machine that cannot pull images.
 
 APIGENE_DEFAULT_IMAGE_ARCHIVE="olgene-images.tar.gz"
-# Init image of the Helm chart (initImage in values.yaml). Compose does not run it.
-APIGENE_INIT_IMAGE="docker.io/library/busybox:1.36"
 
 cmd_images_usage() {
   cat <<EOF
@@ -27,8 +25,7 @@ EOF
 }
 
 # One resolved ref per line: four Apigene images, the workflow runtime image
-# (base of exported workflow services), MongoDB, Redis, and the
-# Helm chart's init image.
+# (base of exported workflow services), MongoDB, and Redis.
 olgene_stack_image_list() {
   local image seen=""
   local mongo redis
@@ -41,8 +38,7 @@ olgene_stack_image_list() {
     "$APIGENE_NGINX_IMAGE" \
     "$APIGENE_WORKFLOW_RUNTIME_IMAGE" \
     "$mongo" \
-    "$redis" \
-    "$APIGENE_INIT_IMAGE"
+    "$redis"
   do
     [[ " ${seen} " == *" ${image} "* ]] && continue
     seen+=" ${image}"
