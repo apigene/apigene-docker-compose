@@ -50,7 +50,7 @@ olgene_stack_image_list() {
   done
 }
 
-# mongo:7 and redis:7-alpine have no registry slash, but they are published
+# mongo:7 and redis:8.12.2-alpine have no registry slash, but they are published
 # library images and must be pulled for the target platform.
 olgene_image_is_hub_library() {
   local name="${1%%:*}"

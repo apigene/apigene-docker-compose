@@ -67,7 +67,7 @@ cmd_images_push registry.example.com/gene/ >/dev/null 2>&1
 status=$?
 check "push succeeds" test "$status" = 0
 for short in "apigene-backend:${TAG}" "apigene-copilot:${TAG}" "apigene-mcp-gw:${TAG}" \
-  "apigene-nginx:${TAG}" "apigene-workflow-runtime:${TAG}" mongo:7 redis:7-alpine busybox:1.36; do
+  "apigene-nginx:${TAG}" "apigene-workflow-runtime:${TAG}" mongo:7 redis:8.12.2-alpine busybox:1.36; do
   check "pushes ${short}" called "push registry.example.com/gene/${short}"
 done
 check "tags from the source image" called \
